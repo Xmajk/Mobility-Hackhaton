@@ -1,0 +1,15 @@
+https://restcountries.com/
+
+https://coolors.co/contrast-checker/112a46-acc8e5
+Colors to use probably:
+Submit
+023792
+Cancel
+a3beea
+Background
+edf2f8
+Text
+112a46
+
+Flags
+https://www.flaticon.com/free-icon/united-kingdom_197374?related_id=197374&origin=pack
