@@ -26,12 +26,17 @@ class BluetoothConnectionManager(
         private const val TRIVE_PREFIX = "TRIVE-"
         private const val HELLO_INTERVAL_MS = 1000L
         
-        // Generate UUID from MAC address with Trive prefix
+        // Generate UUID from MAC address
+        // Uses a fixed Trive namespace prefix with MAC address embedded
         fun generateServiceUUID(macAddress: String): UUID {
-            // Remove colons from MAC address and add TRIVE prefix
+            // Remove colons from MAC address
             val cleanMac = macAddress.replace(":", "")
-            // Create UUID with TRIVE namespace prefix
-            val uuidString = "TRIVE000-0000-1000-8000-$cleanMac"
+            // Pad MAC if needed (should be 12 chars)
+            val paddedMac = cleanMac.padEnd(12, '0')
+            
+            // Create valid UUID: first 8 chars = A5 (Trive marker) + first 6 of MAC
+            // This ensures all Trive devices have UUIDs starting with A5
+            val uuidString = "A5${paddedMac.substring(0, 6)}-0000-1000-8000-${paddedMac.substring(6, 12)}000000"
             return UUID.fromString(uuidString)
         }
         
