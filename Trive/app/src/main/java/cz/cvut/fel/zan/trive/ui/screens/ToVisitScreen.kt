@@ -96,13 +96,5 @@ fun ShowToVisitCountry(
             CustomIconButton({ viewModel.addVisited(toVisitCountry.id) },
                     painterResource(R.drawable.visited), "Visited")
             }
-        /*
-        if (!toVisitCountry.visited) {
-            Column(modifier = Modifier.width(70.dp).padding(start = 10.dp, end = 30.dp)) {
-                CustomIconButton({ viewModel.addVisited(toVisitCountry.id) },
-                    painterResource(R.drawable.visited), "Visited")
-            }
-        }
-         */
     }
 }

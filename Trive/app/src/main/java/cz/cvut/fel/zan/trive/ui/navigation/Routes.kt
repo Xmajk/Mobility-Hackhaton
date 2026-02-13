@@ -11,15 +11,15 @@ sealed class Routes(val route: String){
         val remainingTime: Int,
     ): Routes("GradeEditor")
     @Serializable
-    data object Ranking: Routes("Ranking")
+    data object Map: Routes("Ranking")
     @Serializable
     data object SetTimer: Routes("SetTimer")
     @Serializable
     data object ToVisit : Routes("ToVisit")
     @Serializable
-    data object Visited: Routes("Visited")
+    data object Info: Routes("Visited")
     @Serializable
-    data object Weather: Routes("Weather")
+    data object Settings: Routes("Weather")
     @Serializable
     data object Welcome: Routes("Welcome")
 }

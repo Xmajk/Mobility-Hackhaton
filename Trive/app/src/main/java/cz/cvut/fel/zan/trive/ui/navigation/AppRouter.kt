@@ -15,11 +15,11 @@ import cz.cvut.fel.zan.trive.R
 import cz.cvut.fel.zan.trive.data.local.UserGrade
 import cz.cvut.fel.zan.trive.ui.screens.GradeEditorScreen
 import cz.cvut.fel.zan.trive.ui.screens.GradeScreen
-import cz.cvut.fel.zan.trive.ui.screens.RankingScreen
+import cz.cvut.fel.zan.trive.ui.screens.MapScreen
 import cz.cvut.fel.zan.trive.ui.screens.SetTimerScreen
 import cz.cvut.fel.zan.trive.ui.screens.ToVisitScreen
-import cz.cvut.fel.zan.trive.ui.screens.VisitedScreen
-import cz.cvut.fel.zan.trive.ui.screens.WeatherScreen
+import cz.cvut.fel.zan.trive.ui.screens.InfoScreen
+import cz.cvut.fel.zan.trive.ui.screens.SettingsScreen
 import cz.cvut.fel.zan.trive.ui.screens.WelcomeScreen
 
 @Composable
@@ -38,48 +38,30 @@ fun MainAppRouter(navController: NavHostController) {
     val mainBottomNavigationItems = remember {
         listOf(
             BottomNavigationItem(
-                route = Routes.Visited.toString(),
-                label = "Visited",
-                iconId = R.drawable.visited,
-                contentDescription = "Visited nav bar item",
+                route = Routes.Info.toString(),
+                label = "Info",
+                iconId = R.drawable.info_icon,
+                contentDescription = "Info nav bar item",
                 onClick = {
-                    navigateToBottomNavItem(navController, Routes.Visited)
+                    navigateToBottomNavItem(navController, Routes.Info)
                 }
             ),
             BottomNavigationItem(
-                route = Routes.ToVisit.toString(),
-                label = "To visit",
-                iconId = R.drawable.to_visit,
-                contentDescription = "To visit nav bar item",
-                onClick = {
-                    navigateToBottomNavItem(navController, Routes.ToVisit)
-                }
-            ),
-            BottomNavigationItem(
-                route = Routes.Ranking.toString(),
-                label = "Ranking",
+                route = Routes.Map.toString(),
+                label = "Map",
                 iconId = R.drawable.ranking,
                 contentDescription = "Ranking nav bar item",
                 onClick = {
-                    navigateToBottomNavItem(navController, Routes.Ranking)
+                    navigateToBottomNavItem(navController, Routes.Map)
                 }
             ),
             BottomNavigationItem(
-                route = Routes.Grade.toString(),
-                label = "Grade",
-                iconId = R.drawable.grade,
-                contentDescription = "Grade nav bar item",
+                route = Routes.Settings.toString(),
+                label = "Settings",
+                iconId = R.drawable.settings_icon,
+                contentDescription = "Settings nav bar item",
                 onClick = {
-                    navigateToBottomNavItem(navController, Routes.Grade)
-                }
-            ),
-            BottomNavigationItem(
-                route = Routes.Weather.toString(),
-                label = "Weather",
-                iconId = R.drawable.weather,
-                contentDescription = "Weather nav bar item",
-                onClick = {
-                    navigateToBottomNavItem(navController, Routes.Weather)
+                    navigateToBottomNavItem(navController, Routes.Settings)
                 }
             ),
             )
@@ -102,7 +84,7 @@ fun MainAppRouter(navController: NavHostController) {
 
     NavHost (
         navController = navController,
-        startDestination = Routes.Welcome,
+        startDestination = Routes.Info,
     ) {
         composable<Routes.Grade>() {
             GradeScreen(
@@ -125,8 +107,8 @@ fun MainAppRouter(navController: NavHostController) {
                 },
             )
         }
-        composable<Routes.Ranking>() {
-            RankingScreen(
+        composable<Routes.Map>() {
+            MapScreen(
                 mainBottomNavigationItems,
                 currentBackStackEntry.value?.destination?.route,
             )
@@ -147,14 +129,14 @@ fun MainAppRouter(navController: NavHostController) {
                 currentBackStackEntry.value?.destination?.route,
             )
         }
-        composable<Routes.Visited>() {
-            VisitedScreen(
+        composable<Routes.Info>() {
+            InfoScreen(
                 mainBottomNavigationItems,
                 currentBackStackEntry.value?.destination?.route,
             )
         }
-        composable<Routes.Weather>() {
-            WeatherScreen(
+        composable<Routes.Settings>() {
+            SettingsScreen(
                 mainBottomNavigationItems,
                 currentBackStackEntry.value?.destination?.route,
             )
@@ -162,7 +144,7 @@ fun MainAppRouter(navController: NavHostController) {
         composable<Routes.Welcome>(){
             WelcomeScreen(
                 onNavigate = {
-                    navController.navigate(Routes.Ranking) {
+                    navController.navigate(Routes.Map) {
                         popUpTo(Routes.Welcome){
                             inclusive = true;
                         }
