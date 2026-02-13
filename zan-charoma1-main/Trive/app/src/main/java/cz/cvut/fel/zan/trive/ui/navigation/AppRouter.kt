@@ -21,6 +21,7 @@ import cz.cvut.fel.zan.trive.ui.screens.ToVisitScreen
 import cz.cvut.fel.zan.trive.ui.screens.InfoScreen
 import cz.cvut.fel.zan.trive.ui.screens.SettingsScreen
 import cz.cvut.fel.zan.trive.ui.screens.WelcomeScreen
+import cz.cvut.fel.zan.trive.ui.screens.BluetoothLogScreen
 
 @Composable
 fun AppRouter() {
@@ -62,6 +63,15 @@ fun MainAppRouter(navController: NavHostController) {
                 contentDescription = "Settings nav bar item",
                 onClick = {
                     navigateToBottomNavItem(navController, Routes.Settings)
+                }
+            ),
+            BottomNavigationItem(
+                route = Routes.BluetoothLog.toString(),
+                label = "Bluetooth",
+                iconId = R.drawable.bluetooth_icon,
+                contentDescription = "Bluetooth nav bar item",
+                onClick = {
+                    navigateToBottomNavItem(navController, Routes.BluetoothLog)
                 }
             ),
             )
@@ -150,6 +160,12 @@ fun MainAppRouter(navController: NavHostController) {
                         }
                     }
                 }
+            )
+        }
+        composable<Routes.BluetoothLog>() {
+            BluetoothLogScreen(
+                mainBottomNavigationItems,
+                currentBackStackEntry.value?.destination?.route,
             )
         }
     }

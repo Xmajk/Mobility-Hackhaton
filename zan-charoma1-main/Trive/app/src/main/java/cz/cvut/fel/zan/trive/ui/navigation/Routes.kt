@@ -22,4 +22,6 @@ sealed class Routes(val route: String){
     data object Settings: Routes("Weather")
     @Serializable
     data object Welcome: Routes("Welcome")
+    @Serializable
+    data object BluetoothLog: Routes("BluetoothLog")
 }
